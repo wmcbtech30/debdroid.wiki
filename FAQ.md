@@ -73,6 +73,14 @@ No, as such access is very restricted for native Linux binaries (which is housed
 
 This would also require root, so your device must at least have 5gb of space available for most packages for you to install!
 
+# What are the things that doesn't work
+This is generally a PRoot restriction running as unprivileged user (where most users use) on Android, because of the limitations, here are the things that you won't be able to do:
+- Mounting devices (including FUSE)
+- Direct access to hardware (no burning CD-ROMs, access to WiFi drivers)
+- Things that requires systemd won't work (this includes snaps)
+- RW access to restricted filesystems (/dev, /proc, /sys, and other read only Android filesystems)
+- You cannot root your phone with this
+
 # For developers
 ## The debdroid script coding styles doesn't look good
 Even if DebDroid script works okay but the script structure doesn't look good (to you). Remember that as long it works, it works. I try to make the code maintainable and workable as possible, but sometimes things may be overlooked that might possibly do harm than good. You can create a pull request that would help me and others about your change but remember that your change must also include how X works or why is X is better than the previous Y, and how does it benefit for everyone and not just you understanding the code.
