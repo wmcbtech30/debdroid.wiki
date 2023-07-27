@@ -54,6 +54,11 @@ sudo service apache2 start
 termux-open http://localhost:2080
 ```
 
+# Can I install DebDroid on external SD card or USB storage
+No, as such access is very restricted for native Linux binaries (which is housed by Termux) not being able to directly utilize the Android storage framework without root for reading/writing files in a direct manner for `proot` to chroot into. Along with only FAT-based storage being supported which Linux cannot be installed on!
+
+This would also require root, so your device must at least have 5gb of space available for most packages for you to install!
+
 # For developers
 ## The debdroid script coding styles doesn't look good
 Even if DebDroid script works okay but the script structure doesn't look good (to you). Remember that as long it works, it works. I try to make the code maintainable and workable as possible, but sometimes things may be overlooked that might possibly do harm than good. You can create a pull request that would help me and others about your change but remember that your change must also include how X works or why is X is better than the previous Y, and how does it benefit for everyone and not just you understanding the code.
