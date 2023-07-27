@@ -3,6 +3,9 @@ DebDroid allows you to run Debian applications in Termux, it does not require ro
 # Where can I file a bug report?
 For issues, submit new one in [issues page](https://github.com/zavocc/debdroid/issues/new)
 
+# Is this affiliated to the Debian project?
+No, the Debian project has no affiliation to this.
+
 # The basics
 ## How to install DebDroid other than stable
 It install stable by default as it is the common software version many people uses. If somehow you need to install other than stable, you can pass the `--suite` flag in the DebDroid script
@@ -80,6 +83,12 @@ echo 0 > /.proot.debdroid/binfmt/corrosive-session
 No, as such access is very restricted for native Linux binaries (which is housed by Termux) not being able to directly utilize the Android storage framework without root for reading/writing files in a direct manner for `proot` to chroot into. Along with only FAT-based storage being supported which Linux cannot be installed on!
 
 This would also require root, so your device must at least have 5gb of space available for most packages for you to install!
+
+You can however optimize your storage usage by installing the packages you only need, reduce duplicates by only installing packages that isn't available on Termux, and use `sudo apt install [package] --no-install-recommends` to install the core packages.
+
+Running `sudo apt clean` also removes downloaded deb cache
+
+You can also use `apt autoremove` instead of `apt remove` to remove packages you don't need including it's orphaned package. (You can also combine it with `--purge` argument to clear configuration files too IF YOU NEED TO and the size difference would be lower with or without this)
 
 # What are the things that doesn't work
 This is generally a PRoot restriction running as unprivileged user (where most users use) on Android, because of the limitations, here are the things that you won't be able to do:
