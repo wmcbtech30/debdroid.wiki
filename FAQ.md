@@ -68,6 +68,14 @@ sudo service apache2 start
 termux-open http://localhost:2080
 ```
 
+# Can I run Termux commands?
+Yes! By default, Termux binaries are exposed to `proot` so you can run existing Termux native tools in Debian.
+
+You can disable this anytime by running:
+```
+echo 0 > /.proot.debdroid/binfmt/corrosive-session
+```
+
 # Can I install DebDroid on external SD card or USB storage
 No, as such access is very restricted for native Linux binaries (which is housed by Termux) not being able to directly utilize the Android storage framework without root for reading/writing files in a direct manner for `proot` to chroot into. Along with only FAT-based storage being supported which Linux cannot be installed on!
 
