@@ -22,6 +22,8 @@ Pass `--32` flag on `debdroid install` command, optionally you can also pass `--
 # Why another proot helper? There's already proot-distro and friends?
 While [PRoot Distro](https://github.com/termux/proot-distro) is a good utility to deploy Linux distributions on Termux, however it only takes generic configuration for distributions to work and setup for the user to work on. DebDroid on the other hand tailors exclusively for Debian, using set of scripts to configure the Debian system. It was my personal script to run Debian with certain configuration, eventually this repository is published for use to everyone (as is!)
 
+Compared to other PRoot helpers, DebDroid creates a user account with sudo access by default, enables all PRoot flags for programs compatibility (except QEMU), and sets necessary environment for programs to work. Many programs works out-of-the box, such as OpenSSH, PulseAudio and more.
+
 You can use alternatives if you wish, no hard feelings :) Just a way to install Debian
 
 # Why Debian? There's Ubuntu, Fedora, Arch and other good distros
@@ -34,6 +36,18 @@ Debian on the other hand freezes packages to its associated version of Debian to
 # Can I use Web Browsers?
 - For Firefox, it works out of the box. No additional configuration needed (as of Debian bookworm `firefox-esr`)
 - For Chromium and derivatives, you must pass `--no-sandbox` flag to your launch script/command or in the desktop `Exec=` entry in `/usr/share/applications/chromium.desktop`
+
+# Does sounds work?
+Yes! However you must have PulseAudio server running first before the sounds being initiated.
+
+Two methods of starting PulseAudio:
+- XSDL: Just open XSDL and run it in the background, DebDroid will automatically route sounds to XSDL app (Note: there are slight latencies when using this)
+
+- Termux: You must run two commands:
+```
+pulseaudio --start --exit-idle-time=-1 &&
+pacmd load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1
+```
 
 # How to run a OpenSSH or a Web server
 PRoot sums ports lower than 1024 to 2000. For example, running an SSH server with port `22` will open and redirect to a port `2022` for outside unprivileged connectivity, while the port `22` remains open in the proot guest only.
