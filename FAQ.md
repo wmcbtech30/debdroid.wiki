@@ -56,4 +56,10 @@ termux-open http://localhost:2080
 
 # For developers
 ## The debdroid script coding styles doesn't look good
-Even if DebDroid script works okay but the script structure doesn't look good (to you). Remember that as long it works, it works. I try to make the code maintainable as possible, but sometimes things may be overlooked that might possibly do harm than good. You can create a pull request that would help me and others about your change but remember that your change must also include how X works or why is X is better than the previous Y, or how does it benefit for everyone and not just you understanding the code.
+Even if DebDroid script works okay but the script structure doesn't look good (to you). Remember that as long it works, it works. I try to make the code maintainable and workable as possible, but sometimes things may be overlooked that might possibly do harm than good. You can create a pull request that would help me and others about your change but remember that your change must also include how X works or why is X is better than the previous Y, or how does it benefit for everyone and not just you understanding the code.
+
+DebDroid splits scripts to their own respective purpose:
+- The main `debdroid.sh` script
+- The `debian_config.sh` script to configure Debian to be run on DebDroid
+- `run_debian.sh` is the source-able script for `launch` argument
+- `mountpoints.sh` is the mountpoints configuration for `run_debian.sh` for you to expose files in the Debian system
