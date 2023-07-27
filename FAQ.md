@@ -80,7 +80,10 @@ This is generally a PRoot restriction running as unprivileged user (where most u
 - Things that requires systemd won't work (this includes snaps)
 - RW access to restricted filesystems (/dev, /proc, /sys, and other read only Android filesystems)
 - You cannot root your phone with this
-- Running containers like docker doesn't worka
+- Running containers like docker doesn't works
+
+# English is not my native language
+DebDroid configuration step during install or manually invoked `sudo dpkg-reconfigure locales` lets you choose languages. Note that not all languages can be applied to english-only written software. DebDroid script itself is English written as well!
 
 # For developers
 ## The debdroid script coding styles doesn't look good
