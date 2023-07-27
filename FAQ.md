@@ -60,6 +60,6 @@ Even if DebDroid script works okay but the script structure doesn't look good (t
 
 DebDroid splits scripts to their own respective purpose:
 - The main `debdroid.sh` script
-- The `debian_config.sh` script to configure Debian to be run on DebDroid
+- The `debian_config.sh` script to configure Debian to be run on DebDroid, this is invoked either `debdroid reconfigure` and mainly during second-stage phase in `install` argument
 - `run_debian.sh` is the source-able script for `launch` argument
 - `mountpoints.sh` is the mountpoints configuration for `run_debian.sh` for you to expose files in the Debian system
